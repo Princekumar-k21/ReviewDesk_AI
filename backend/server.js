@@ -51,10 +51,11 @@ ready.then(pool => {
 
 }).catch(error => {
 
-    console.error(
-        "MySQL setup failed:",
-        error.code || error.name
-    );
+    console.error("Database connection failed");
+    console.error("Error Code:", error.code);
+    console.error("Error Number:", error.errno);
+    console.error("SQL State:", error.sqlState);
+    console.error("Error Message:", error.message);
 
     process.exitCode = 1;
 });
